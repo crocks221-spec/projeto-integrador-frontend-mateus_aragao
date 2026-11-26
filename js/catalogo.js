@@ -38,6 +38,12 @@ const alternar = document.querySelector("#alternar-favoritos");
 const formulario = document.querySelector("#form-avaliacao");
 const retorno = document.querySelector("#retorno-avaliacao");
 let apenasFavoritos = false;
+const numerosDex = [1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912];
+try {
+  const salvos = JSON.parse(localStorage.getItem("wiki-favoritos") || "[]");
+  iniciais.forEach(item => { item.favorito = Array.isArray(salvos) && salvos.includes(item.id); });
+} catch (erro) { /* O catálogo funciona mesmo sem armazenamento local. */ }
+
 
 function classificarTipo(tipo) {
   switch (tipo) {
@@ -76,7 +82,15 @@ function criarCard(item) {
   botao.dataset.id = String(item.id);
   botao.setAttribute("aria-pressed",String(item.favorito));
   botao.setAttribute("aria-label",(item.favorito ? "Remover " : "Adicionar ") + item.nome + (item.favorito ? " dos favoritos" : " aos favoritos"));
-  card.append(topo,titulo,detalhe,botao);
+  const imagem = criarElemento("img","arte-pokemon");
+  imagem.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + numerosDex[item.id - 1] + ".png";
+  imagem.alt = item.nome;
+  imagem.loading = "lazy";
+  const link = criarElemento("a","detalhes-link","Ver na Pokédex oficial ↗");
+  link.href = "https://www.pokemon.com/br/pokedex/" + item.nome.toLowerCase();
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  card.append(topo,imagem,titulo,detalhe,botao,link);
   return card;
 }
 function desenhar() {
@@ -95,7 +109,9 @@ function aoClicarLista(evento) {
   const item = iniciais.find(pokemon => pokemon.id === Number(botao.dataset.id));
   if (!item) return;
   item.favorito = !item.favorito;
+  try { localStorage.setItem("wiki-favoritos", JSON.stringify(iniciais.filter(p => p.favorito).map(p => p.id))); } catch (erro) { /* Sem armazenamento disponível. */ }
   desenhar();
+  lista.querySelector(`button[data-id="${item.id}"]`)?.focus();
 }
 function aoEnviarAvaliacao(evento) {
   evento.preventDefault();
