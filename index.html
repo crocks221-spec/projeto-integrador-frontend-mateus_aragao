@@ -16,7 +16,7 @@
 <body>
   <div class="container">
 
-    <header>
+    <header id="inicio" class="hero"><span class="sobretitulo">POKÉDEX • 9 GERAÇÕES</span><div class="hero-pokemon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt=""><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt=""><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt=""></div>
       <h1 id="titulo-principal">Wiki dos Pokémon Iniciais</h1>
       <p>Este projeto apresenta os Pokémon iniciais de várias gerações, mostrando tipos, regiões e informações principais de forma simples e organizada.</p>
     </header>
@@ -28,7 +28,7 @@
     </nav>
     <main>
 
-      <section>
+      <section id="catalogo" class="secao-catalogo"><div class="cabecalho-catalogo"><span class="sobretitulo">ESCOLHA SEU PARCEIRO</span><h2>Explore a Pokédex</h2></div><div class="controles-catalogo"><div class="campo"><label for="busca-pokemon">Buscar Pokémon</label><input id="busca-pokemon" placeholder="Nome, região ou evolução"></div><div class="campo"><label for="filtro-tipo">Tipo</label><select id="filtro-tipo"><option value="">Todos</option><option>Grama</option><option>Fogo</option><option>Água</option></select></div><button type="button" class="botao" id="alternar-favoritos" aria-pressed="false">Ver só favoritos</button></div><div class="resumos" aria-live="polite"><p id="resumo-catalogo"></p><p id="total-favoritos"></p></div><ul id="catalogo-lista" class="grade-pokemon"></ul></section><section>
         <h2>Lista de Pokémon Iniciais</h2>
 
         <div class="lista-wrapper">
@@ -78,11 +78,11 @@
 
         <img
           class="imagem-destaque"
-          src="https://th.bing.com/th/id/OIP.yn9nmCtmkISDoOaEsaSK9QHaI4?w=164&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+          src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/157.png"
           alt="Imagem do Pokémon Typhlosion">
       </section>
 
-      <section>
+      <section id="video">
         <h2>Vídeo sobre a Evolução dos Pokémon</h2>
 
         <p>Assista ao vídeo abaixo para conhecer algumas evoluções de Pokémon.</p>
@@ -99,7 +99,7 @@
       <section id="avaliacao" class="card">
         <h2>Avalie seu Pokémon Inicial Favorito</h2>
 
-        <form>
+        <form id="form-avaliacao">
           <fieldset>
             <legend class="destaque">Dados da avaliação</legend>
 
@@ -154,7 +154,7 @@
 
     <footer>
       <p>Projeto Integrador de Desenvolvimento Front-end para Web.</p>
-    </footer>
+    <p>Imagens: <a href="https://github.com/PokeAPI/sprites">PokéAPI Sprites</a> · <a href="#inicio">Voltar ao topo ↑</a></p></footer>
 
   </div>
 </body>
