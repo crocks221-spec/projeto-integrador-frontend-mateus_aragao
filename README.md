@@ -23,6 +23,11 @@ Projeto Integrador de Desenvolvimento Front-end para Web. Uma wiki dedicada aos 
 - `js/catalogo.js`: dados, filtros, favoritos e interação com DOM.
 - `assets/`: imagens, vídeos e legendas.
 
+## Avaliações
+Análise realizada - Rafael Aquino | 27/08/2026 | 15h06
+
+O projeto está de acordo com os conteúdos trabalhados nas aulas até o momento. A proposta está clara, o repositório possui uma organização inicial adequada e o uso de Git, commits e Pull Requests está sendo realizado corretamente. Não identifiquei, dentro dos requisitos avaliados, algo importante que esteja faltando. Como sugestão, é possível continuar aprimorando o projeto conforme as próximas aulas.
+
 ## Revisão
 
 Análise realizada - Rafael Aquino | 27/08/2026 | 15h06
